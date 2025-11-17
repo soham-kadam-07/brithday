@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        .header p {
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .wish-card p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .wish-card .author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        .spotify-section {
+            text-align: center;
+        }
+
+        .spotify-player {
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .letter-section {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .letter-section::before {
+            content: '✉️';
+            font-size: 3em;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .letter-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .letter-content .greeting {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .letter-content .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #764ba2;
+            font-size: 1.3em;
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 3em;
+            animation: float-up 6s ease-in-out infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-50vh) translateX(20px);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Happy Birthday! 🎉</h1>
+            <p>Wishing you the most amazing day ever!</p>
+        </div>
+
+        <!-- Wishes Section -->
+        <div class="section">
+            <h2>💝 Birthday Wishes</h2>
+            <div class="wish-card">
+                <p>Wishing you a day filled with love, laughter, and all your favorite things! May this year bring you endless joy and amazing adventures. You deserve all the happiness in the world!</p>
+                <div class="author"></div>
+            </div>
+            <div class="wish-card">
+                <p>Happy Birthday to someone who makes every day brighter! Thank you for being such an incredible person. Here's to another year of wonderful memories together! 🎂</p>
+                <div class="author"></div>
+            </div>
+            <div class="wish-card">
+                <p>Another year older, another year wiser, and another year of being absolutely amazing! May all your dreams come true this year. Cheers to you! 🥳</p>
+                <div class="author"></div>
+            </div>
+            <div class="wish-card">
+                <p>You light up every room you walk into and make everyone around you smile. Today we celebrate YOU and all the joy you bring to our lives! 🌟</p>
+                <div class="author"></div>
+            </div>
+        </div>
+
+        <!-- Photos Section -->
+        <div class="section">
+            <h2>📸 Our Favorite Memories</h2>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="d1.jpeg" alt="Birthday celebration">
+                    <div class="photo-caption">Best day ever! 🎈</div>
+                </div>
+                <div class="photo-item">
+                    <img src="d9.jpeg" alt="Happy moments">
+                    <div class="photo-caption">hotiee 💕</div>
+                </div>
+                <div class="photo-item">
+                    <img src="d8.jpeg" alt="Fun times">
+                    <div class="photo-caption">ufff ❤️‍🔥</div>
+                </div>
+                <div class="photo-item">
+                    <img src="d4.jpeg" alt="Celebration">
+                    <div class="photo-caption">pretty baby 😍</div>
+                </div>
+                <div class="photo-item">
+                    <img src="d6.jpeg" alt="Friendship">
+                    <div class="photo-caption">cuteee 👯</div>
+                </div>
+                <div class="photo-item">
+                    <img src="d7.jpeg" alt="Joy">
+                    <div class="photo-caption">Pure happiness 🌈</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Music Section -->
+        <div class="section spotify-section">
+            <h2>🎵 Your Birthday Soundtrack</h2>
+            <p style="margin: 20px 0; color: #666; font-size: 1.2em;">Songs to celebrate you!</p>
+            <div class="spotify-player">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1ZFUlIYYh1NInYhBEATh3r?utm_source=generator" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <p style="margin-top: 20px; color: #999; font-size: 0.95em;">
+            
+            </p>
+        </div>
+
+        <!-- Letter Section -->
+        <div class="section letter-section">
+            <h2 style="color: #764ba2; border-color: #764ba2;">💌 A Special Letter For You</h2>
+            <div class="letter-content">
+                <div class="greeting">my baby,</div>
+                
+                <p>Today is your special day, and I wanted to take a moment to tell you just how much you mean to me.</p>
+                
+                <p>From the first day we met, you've brought nothing but joy, laughter, and light into my life. Your kindness, your humor, and your incredible spirit make you one of a kind.</p>
+                
+                <p>I'm so grateful for all the memories we've shared - the adventures, the late-night talks, the silly moments, and everything in between. You've been there through thick and thin.</p>
+                
+                <p>As you celebrate another year, I hope you know how truly special you are. You deserve all the happiness, success, and love that life has to offer. This year, I wish for you:</p>
+                
+                <p>✨ Adventures that take your breath away<br>
+                💖 Love that fills your heart<br>
+                🌟 Dreams that become reality<br>
+                🎊 Moments that make you smile</p>
+                
+                <p>Thank you for being YOU - authentic, amazing, and absolutely wonderful. The world is a better place with you in it, and I'm so lucky to have you.</p>
+                
+                <p>Here's to another year of love, laughter, and unforgettable memories!</p>
+                
+                <div class="signature">
+                    With love and birthday wishes,<br>
+                    Your soham❤️
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7d794', '#ff85a2'];
+            for(let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // Create floating balloons
+        function createBalloons() {
+            const balloons = ['🎈', '🎉', '🎊', '🎂', '🎁'];
+            for(let i = 0; i < 5; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.textContent = balloons[i];
+                balloon.style.left = (i * 20 + 10) + '%';
+                balloon.style.animationDelay = i + 's';
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // Initialize on page load
+        createBalloons();
+        
+        // Trigger confetti after a short delay
+        setTimeout(createConfetti, 1000);
+    </script>
+</body>
+</html>
